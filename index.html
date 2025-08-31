@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+      <title> 
+         Digital Media Studio: Production - Assignment 2 
+      </title>
+
+      <style>
+        .row{
+          width:720px;
+          margin: 10px suto 10px auto ;
+        }
+        .image-container {
+            display:table-cell;
+            vertical-align: middle;
+            padding: 20px;
+        }
+      </style>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/buzz/1.2.0/buzz.min.js"></script>
+     </head>
+    
+    <body style="background-color: rgb(141, 120, 95);">
+
+      <!--
+
+      <h1>
+          This is the main heading!
+      </h1>
+
+      <h2>
+          This is a subheading!
+      </h2>
+
+      <p>
+          Here's a sentence!
+      </p>
+
+      <p>
+          Here's another sentence. .<br>that continues on the next line!
+      </p>
+    
+    -->
+      <div class="row">
+        <div class="image-container"><img id="icons -01" src="icons -01.png" width="200" height="200"/></div>
+        <div class="image-container"><img id="icons -02" src="icons -02.png" width="200" height="200"/></div>
+        <div class="image-container"><img id="icons -03" src="icons -03.png" width="200" height="200"/></div>
+    </div>
+
+    <div class="row">
+       <div class="image-container"><img id="swap-04" src="swap-04.png" width="200" height="200"/></div>
+      <div class="image-container"><img id="icons -05" src="icons -05.png" width="200" height="200"/></div>
+      <div class="image-container"><img id="icons -06" src="icons -06.png" width="200" height="200"/></div>
+    </div>
+
+    <div class="row">
+      <div class="image-container"><img id="icons -07" src="icons -07.png" width="200" height="200"/></div>
+      <div class="image-container"><img id="icons -08" src="icons -08.png" width="200" height="200"/></div>
+      <div class="image-container"><img id="icons -09" src="icons -09.png" width="200" height="200"/></div>
+    </div>
+
+         <script>
+            // Click-to-swap for icons
+            const icons = [
+              {id: "icons -01", normal: "icons -01.png", swap: "swap-01.png"},
+              {id: "icons -02", normal: "icons -02.png", swap: "swap-02.png"},
+              {id: "icons -03", normal: "icons -03.png", swap: "swap-03.png"},
+              {id: "swap-04", normal: "swap-04.png", swap: "icons -04.png"},
+              {id: "icons -05", normal: "icons -05.png", swap: "swap-05.png"},
+              {id: "icons -06", normal: "icons -06.png", swap: "swap-06.png"},
+              {id: "icons -07", normal: "icons -07.png", swap: "swap-07.png"},
+              {id: "icons -08", normal: "icons -08.png", swap: "swap-08.png"},
+              {id: "icons -09", normal: "icons -09.png", swap: "swap-09.png"}
+            ];
+             
+              
+             var sound1 = new buzz.sound("sound 1.mp3");
+             var sound2 = new buzz.sound("sound 2.mp3");
+             var sound3 = new buzz.sound("sound 3.mp3");
+             var sound4 = new buzz.sound("sound 4.mp3");
+             var sound5 = new buzz.sound("sound 05.mp3");
+             var sound6 = new buzz.sound("sound 6.mp3");
+             var sound7 = new buzz.sound("sound 7.mp3");
+             var sound8 = new buzz.sound("sound 8.mp3");
+             var sound9 = new buzz.sound("sound 9.mp3");
+              
+             window.onload = function() {
+                document.getElementById('icons -01').addEventListener('click', function () {sound1.play();});
+                document.getElementById('icons -02').addEventListener('click', function () {sound2.play();});
+                document.getElementById('icons -03').addEventListener('click', function () {sound3.play();});
+                document.getElementById('swap-04').addEventListener('click', function () {sound4.play();});
+                document.getElementById('icons -05').addEventListener('click', function () {sound5.play();});
+                document.getElementById('icons -06').addEventListener('click', function () {sound6.play();});
+                document.getElementById('icons -07').addEventListener('click', function () {sound7.play();});
+                document.getElementById('icons -08').addEventListener('click', function () {sound8.play();});
+                document.getElementById('icons -09').addEventListener('click', function () {sound9.play();});
+                
+                 }
+             
+             icons.forEach(icon => {
+              const el = document.getElementById(icon.id);
+              if (el) {
+                el.addEventListener('mouseover', () => { el.src = icon.swap; });
+                el.addEventListener('mouseout', () => { el.src = icon.normal; });
+              }
+            });
+         </script>
+          
+   </body>
+    
+</html>
+
+
